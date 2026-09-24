@@ -1,6 +1,6 @@
 # Data
 
-paraGVAE does not invent a second graph schema. Paths live in `configs/datasets.yaml`. Assemblies are not stored in git.
+ParaGVAE does not invent a second graph schema. Paths live in `configs/datasets.yaml`. Assemblies are not stored in git.
 
 | Brief name | MetaMetro object | Role |
 |------------|------------------|------|
