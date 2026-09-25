@@ -1,6 +1,6 @@
 # Data
 
-paraGVAE does not invent a second graph schema. MetaMetro 0.16.0 or newer is installed in the environment. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `configs/datasets.yaml`, not from a hard-coded MetaMetro path.
+ParaGVAE does not invent a second graph schema. MetaMetro 0.16.0 or newer is installed in the environment. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `configs/datasets.yaml`, not from a hard-coded MetaMetro path.
 
 | Field | Role |
 |-------|------|

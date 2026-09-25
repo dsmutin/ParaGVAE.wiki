@@ -22,7 +22,8 @@ Change a row only together with the test that locks it.
 | GCN training reads the CGT tensor | `cpp/gcn_train` via `paragvae.native`. No dense `N×N` adjacency |
 | Other encoders | `src/paragvae/models/`. See [Package layout](Package-layout) |
 | Hypothesis checks are one-factor and early-stopped | `research/<hypothesis>/` via `paragvae.suite` |
-| Binning score is contig F1 and ARI, not AMBER | `paragvae.score` |
+| Binning score is contig F1 and ARI | `paragvae.score` |
+| AMBER `f1_score_seq` is a separate output stage | `paragvae.amber.score_bins` |
 | Simulated evaluation id | `tax_id` on the `sim` row, fixed before reads are generated. Not Kraken, CheckM, or a mock |
 
 Genome labels are used for the score and for choosing `k`. They are not features, edge weights, or colours, and they do not enter the default loss.

@@ -1,8 +1,8 @@
-# **paraGVAE**
+# ParaGVAE <img src="ParaGVAE.png" align="right" width="150" alt="ParaGVAE logo">
 
-*Graph VAE binning on MetaMetro coloured graph tensors*
+*Graph convolutional binning on MetaMetro coloured graph tensors*
 
-paraGVAE trains graph encoders on a MetaMetro coloured graph tensor (`Cgt`) and scores the bins. The command-line entry is still the scaffold: it prints the version or writes baseline JSON. Hypothesis runs are separate scripts.
+ParaGVAE trains graph encoders on a MetaMetro coloured graph tensor (`Cgt`) and scores the bins. Each check in the six-hypothesis grid changes one factor: feature source, loss, colour channels, graph type, local graph statistics, or the clusterer. The command-line entry prints the version or writes baseline JSON. Hypothesis runs are separate scripts.
 
 **Status:** in development. The version is the `VERSION` file in the code repository (currently 0.7.0).
 
@@ -39,7 +39,7 @@ Source tree: [github.com/dsmutin/ParaGVAE](https://github.com/dsmutin/ParaGVAE).
 
 | Page | What is there |
 |------|----------------|
-| [How we score](How-we-score) | Contig F1 and ARI. Not AMBER. |
+| [How we score](How-we-score) | Contig F1, ARI, and a separate AMBER `f1_score_seq` stage. |
 | [Hypotheses](Hypotheses) | The six one-factor questions and their arms. |
 | [Findings](Findings) | Means over seeds 0 and 1 for that six-arm grid. |
 
