@@ -2,9 +2,9 @@
 
 *Graph VAE binning on MetaMetro coloured graph tensors*
 
-paraGVAE trains a graph convolutional network on a MetaMetro coloured graph tensor and scores the bins. The command-line entry is still the scaffold: it prints the version or writes baseline JSON. Hypothesis runs are separate scripts.
+paraGVAE trains graph encoders on a MetaMetro coloured graph tensor (`Cgt`) and scores the bins. The command-line entry is still the scaffold: it prints the version or writes baseline JSON. Hypothesis runs are separate scripts.
 
-**Status:** in development. The version is the `VERSION` file in the code repository.
+**Status:** in development. The version is the `VERSION` file in the code repository (currently 0.7.0).
 
 ```bash
 conda env create -f environment.yml
@@ -23,32 +23,33 @@ Source tree: [github.com/dsmutin/ParaGVAE](https://github.com/dsmutin/ParaGVAE).
 
 | Page | What is there |
 |------|----------------|
-| [How to install](How-to-install) | Conda env `paragvae`, Python 3.12, the C++ trainer compile. |
+| [How to install](How-to-install) | Conda env `paragvae`, MetaMetro 0.16 or newer, the C++ trainer compile. |
 | [Contracts](Contracts) | What the scaffold still guarantees, and what the trainer implements. |
-| [Testing](Testing) | Toy data, cached tensors, mandatory pytest, the full hypothesis run. |
+| [Testing](Testing) | Toy data, cached tensors, mandatory pytest, the hypothesis run. |
 
 ### Data and training
 
 | Page | What is there |
 |------|----------------|
-| [Data](Data) | CFA colours in the CGT `uint8` matrices, the five graphs, the schema gap. |
-| [Training](Training) | Call path, early-stopped 2-layer GCN, cached intermediates, Altair charts. |
+| [Data](Data) | The CGT fields, where colours come from, the five graphs in the grid. |
+| [Training](Training) | Early-stopped GCN, the other encoders, cached intermediates. |
+| [Package layout](Package-layout) | `src/paragvae/models/` and `src/paragvae/ds/`. |
 
 ### Checks
 
 | Page | What is there |
 |------|----------------|
-| [How we score](How-we-score) | Contig F1 and ARI. Not AMBER, and VAMB is not rerun. |
+| [How we score](How-we-score) | Contig F1 and ARI. Not AMBER. |
 | [Hypotheses](Hypotheses) | The six one-factor questions and their arms. |
-| [Findings](Findings) | Means over seeds 0 and 1 after the scoring and split fixes. |
+| [Findings](Findings) | Means over seeds 0 and 1 for that six-arm grid. |
 
 ---
 
 ## Typical path
 
-1. [How to install](How-to-install) → `conda env create -f environment.yml`
+1. [How to install](How-to-install) → `conda env create -f environment.yml`, then install MetaMetro 0.16 or newer into that env
 2. `python examples/toy/run.py` → baseline JSON (`status` is `baseline`)
-3. Point `configs/datasets.yaml` at MetaMetro and the VAEGbin bundles: [Data](Data)
+3. Point `configs/datasets.yaml` at the VAEGbin bundles: [Data](Data). MetaMetro is the installed package, not a path in that file
 4. One hypothesis: `python research/run_hypothesis.py feature_source`
 5. Read the score before the table: [How we score](How-we-score), then [Findings](Findings)
 
@@ -58,8 +59,10 @@ Source tree: [github.com/dsmutin/ParaGVAE](https://github.com/dsmutin/ParaGVAE).
 paragvae CLI → run_pipeline() → JSON {status, ok, input_path}
 
 research/run_hypothesis.py
-        → CGT (CSR; colours in uint8)
+        → MetaMetro Cgt
         → cpp/gcn_train (early-stopped 2-layer GCN)
         → k-means, or average-linkage when that arm says so
         → benchmark/<hypothesis>/results.csv
 ```
+
+Other encoders (GraphSAGE, GAT, MixHop, GPS, JKNet, HAN, DiffPool, a graph U-Net, a one-head transformer, a joint linear VAE) live in `src/paragvae/models/` and are not rows of the six-hypothesis tables on [Findings](Findings).

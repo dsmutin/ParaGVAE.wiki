@@ -7,6 +7,7 @@
 **Data and training**
 * [Data](Data)
 * [Training](Training)
+* [Package layout](Package-layout)
 
 **Checks**
 * [How we score](How-we-score)

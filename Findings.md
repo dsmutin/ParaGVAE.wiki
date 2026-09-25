@@ -1,6 +1,8 @@
 # Findings
 
-Means over seeds 0 and 1. The score is [contig F1 and ARI](How-we-score). Charts: `benchmark/<hypothesis>/f1.html`.
+Means over seeds 0 and 1 for the six one-factor hypotheses. The score is [contig F1 and ARI](How-we-score). Charts: `benchmark/<hypothesis>/f1.html`.
+
+Encoders added after this grid (GraphSAGE, GAT, MixHop, GPS, JKNet, HAN, DiffPool, the graph U-Net, the transformer, the joint VAE) are not in these means. See [Package layout](Package-layout).
 
 ## Feature source
 

@@ -1,6 +1,6 @@
 # How to install
 
-Conda is the only supported install. There is no pip-first path.
+Conda is the only supported install for the scientific stack. MetaMetro is a required Python package in the same environment. This repository does not store a path to a MetaMetro checkout.
 
 ```bash
 conda env create -f environment.yml
@@ -8,6 +8,8 @@ conda activate paragvae
 ```
 
 The env name is `paragvae`. `environment.yml` sets `PYTHONPATH=src` and pins Python 3.12. Channels are conda-forge.
+
+Install MetaMetro **0.16.0 or newer** into that environment (an editable install of the MetaMetro repository is the usual way). `paragvae.metametro_path.ensure_metametro` stops if the import is missing or older than 0.16.0. Worked examples under `data/work` are read from the checkout that provided the installed package. A wheel that does not ship that tree fails instead of guessing a machine path.
 
 Check the scaffold:
 
@@ -21,7 +23,9 @@ pytest -m mandatory
 
 ## Native trainer
 
-The epoch loop is `cpp/gcn_train.cpp`. The first hypothesis run compiles it if the binary is missing or older than the source. A recorded run used the conda-forge `g++` named in `benchmark/<hypothesis>/provenance.txt`. The binary is not committed.
+The hypothesis-grid epoch loop is `cpp/gcn_train.cpp`. The first hypothesis run compiles it if the binary is missing or older than the source. A recorded run used the conda-forge `g++` named in `benchmark/<hypothesis>/provenance.txt`. The binary is not committed.
+
+Other encoders in `src/paragvae/models/` are NumPy and do not need that binary.
 
 ## Tests in CI
 
@@ -30,4 +34,4 @@ The epoch loop is `cpp/gcn_train.cpp`. The first hypothesis run compiles it if t
 | `required-tests.yml` | push and pull request | `pytest -m mandatory` |
 | `full-tests.yml` | release or manual | mandatory, optional, and `examples/toy/run.py` |
 
-Both workflows create the conda env from `environment.yml`.
+Both workflows create the conda env from `environment.yml`. They still need MetaMetro 0.16 or newer on the import path.

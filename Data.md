@@ -1,36 +1,36 @@
 # Data
 
-paraGVAE does not invent a second graph schema. Paths live in `configs/datasets.yaml`. Assemblies are not stored in git.
+paraGVAE does not invent a second graph schema. MetaMetro 0.16.0 or newer is installed in the environment. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `configs/datasets.yaml`, not from a hard-coded MetaMetro path.
 
-| Brief name | MetaMetro object | Role |
-|------------|------------------|------|
-| Colouring step (called TCA in the project brief) | CFA colour dictionary, then `Cgt.node_colors` / `Cgt.edge_colors` (`uint8`) | Discrete colours only |
-| Training tensor | CGT (`indptr`, `indices`, `node_features`, `edge_features`) | The GCN reads this |
+| Field | Role |
+|-------|------|
+| `indptr`, `indices` | CSR topology |
+| `node_features`, `edge_features` | Model inputs. A width-0 edge matrix means unweighted edges. Weights are not invented |
+| `node_colors`, `edge_colors` | `uint8` colour mask |
+| `node_color_weights`, `edge_color_weights` | Optional `float32` scores on those same colour columns. They are not features |
+| `node_labels`, `edge_labels` | Evaluation ids. Not features, colours, or the default loss |
 
-`paragvae.graphs.cgt_from_csr` builds a CGT from a VAEGbin CSR bundle and calls `validate_cgt`. A weight vector whose length is not the CSR nnz is an error.
+Schema version on the tensor is `1.0`. `paragvae.graphs.cgt_from_csr` calls MetaMetro's external-CSR builder and then `validate_cgt`. A weight vector whose length is not the CSR nnz is an error.
 
-## Graphs in the grid
+## Graphs in the six-hypothesis grid
 
 | Name | What it is |
 |------|------------|
-| `metametro_bubble` | MetaMetro mock CGT (sample colours already on the tensor) |
+| `metametro_bubble` | MetaMetro fixture CGT (sample colours already on the tensor). A test fixture, not a benchmark to add here |
 | `strong100` | Strong100 Flye bundle. The only graph whose 32-d VAE latent differs from k-mer+depth |
 | `ont100m` | `samovar10_ont100m_gfa` |
 | `ont1b` | `samovar10_ont1b_gfa` |
 | `illumina` | `samovar10_illumina_100m` |
 
-On the bubble, both ONT graphs, and Illumina, `vae_features.npy` and the raw matrix are the same array. A feature-source comparison is informative only on Strong100.
+On the bubble, both ONT graphs, and Illumina, the VAE matrix and the raw matrix are the same array. A feature-source comparison is informative only on Strong100.
 
 Cached copies, including the CGT directory, are under `intermediates/<dataset>/`.
 
-## Schema gap
+## Colours
 
-CGT schema 1.0 stores colours as a `uint8` presence matrix, not as probabilities. Kraken probability vectors from the May 2026 runs do not fit that column. No MetaMetro source file was edited.
+Do not add a colouring method in this repository. The colouring arm reads columns MetaMetro already wrote (`composition`, `kraken2`, `sample`, and the rest). `composition_colors` is MetaMetro's k-means helper and runs only when those columns are empty. A missing colouring stops the run.
 
-This grid therefore uses:
-
-- the bubble's CFA sample colours
-- elsewhere, an 8-way k-means of k-mer composition, written only into the colouring arm
+On a simulated metagenome the scored id is the `tax_id` of the `sim` row, fixed before read generation. That id is not a colour and not a feature.
 
 ## ONT 100M assembly
 
