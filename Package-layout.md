@@ -37,7 +37,7 @@ All of them take a coloured graph tensor. The default loss is edge binary cross-
 | `models/ssl.py` | Samovar → ISS → MEGAHIT → Kraken2 → CFA colours → a class-weighted supervised GCN. External binaries are required only when that plan runs |
 | `models/leakage.py` | Decayed labels from an observed-node mask. Off unless a caller passes that mask |
 | `models/flip.py` | Line graph: each undirected edge becomes a node. Embeddings can be averaged back onto the original nodes |
-| `models/candidates.py` | `published_colouring` and `colour_assignment` (the tensor colour mask), `feature_kmeans` (no graph), `vaegcn_kmeans` and `vaegcn_agglomerative` (cluster a GCN embedding), `patch_transformer_gcn` (mix feature slices, then the GCN) |
+| `models/candidates.py` | `published_colouring` and `colour_assignment` (the tensor colour mask), `feature_kmeans` (no graph), `patch_transformer_gcn` (mix feature slices, then the GCN). Clustering of a GCN embedding is `score.cluster_embedding` / the `clustering` hypothesis, not `vaegcn_*` wrappers. `flip.cluster_embeddings` was merged into `cluster_kmeans`. |
 | `models/cluster_methods.py` | K-means, a NumPy iterative medoid in the VAMB style, and HDBSCAN. The six-hypothesis grid uses k-means and average linkage only |
 | `ds/` | Where the early-stopped GCN is wrong on Strong100, ONT, Illumina, the phage graph, SPB transit, and Roxel |
 

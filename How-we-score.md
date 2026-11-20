@@ -23,7 +23,13 @@ After clustering, the stage writes a CAMI binning file and runs `amber.py` (pack
 | `amber_ar` | `recall_avg_seq` |
 | `amber_f1` | `f1_score_seq` |
 
-Gold sequences and lengths come from `configs/datasets.yaml`. A missing sequence or a non-positive length stops the run. The bubble fixture uses unitig sequence lengths from MetaMetro. The chart is `benchmark/<hypothesis>/amber_f1.html`.
+Gold sequences and lengths come from the `gold:` map in `configs/datasets.yaml` or from `VAEGBIN_GOLD_<NAME>` (for example `VAEGBIN_GOLD_STRONG100`). A gold file is a CAMI TSV or a CSV with `contig_id`, `genome_id`, and `length`. A missing sequence or a non-positive length in a provided gold file stops the run. The bubble fixture uses unitig sequence lengths from MetaMetro. The chart is `benchmark/<hypothesis>/amber_f1.html`.
+
+The grid flag `amber` (default `auto`) controls whether this stage runs:
+
+- `auto`: if those gold paths are empty, AMBER is skipped with one warning; contig F1 and ARI are still computed, and the `amber_*` columns in `results.csv` stay empty
+- `true`: require gold and stop with an error if it is missing
+- `false`: skip AMBER even when gold is present
 
 ## What is not claimed
 

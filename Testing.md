@@ -19,4 +19,4 @@ External assemblies stay outside the repository. A graph that exists only inside
 4. Full suite on a release or a manual run: `full-tests.yml` (mandatory, optional, and the toy).
 5. Hypothesis grid: `python research/run_all.py`. Two seeds, early stopping, one provenance file per hypothesis.
 
-The grid score is contig F1 plus ARI. See [How we score](How-we-score).
+The grid score is contig F1 plus ARI. AMBER `f1_score_seq` is a later stage, optional when gold is missing (`amber: auto` or `amber: false`). See [How we score](How-we-score).
