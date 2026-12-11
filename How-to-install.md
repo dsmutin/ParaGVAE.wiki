@@ -11,7 +11,7 @@ The env name is `paragvae`. `environment.yml` sets `PYTHONPATH=src` and pins Pyt
 
 Install MetaMetro **0.16.0 or newer** into that environment (an editable install of the MetaMetro repository is the usual way). `paragvae.metametro_path.ensure_metametro` stops if the import is missing or older than 0.16.0. Worked examples under `data/work` are read from the checkout that provided the installed package. A wheel that does not ship that tree fails instead of guessing a machine path.
 
-Check the scaffold:
+Check the install:
 
 ```bash
 paragvae --version
@@ -19,7 +19,15 @@ python examples/toy/run.py
 pytest -m mandatory
 ```
 
-`paragvae --version` prints the `VERSION` file. The toy script writes baseline JSON.
+`paragvae --version` prints the `VERSION` file. The toy script builds a small in-process bench and runs the CLI on it; the JSON has `status` `ok`.
+
+One run on your own input:
+
+```bash
+paragvae BENCH_DIR [--arm gcn] [--clustering kmeans] [--n-clusters K] [--seed 0] [-o result.json]
+```
+
+`BENCH_DIR` (or `-i/--input`) is a built MetaMetro bench directory or a CGT directory. See the README section "Command line".
 
 ## Native trainer
 

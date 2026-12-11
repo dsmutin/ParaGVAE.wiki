@@ -2,9 +2,9 @@
 
 *Graph convolutional binning on MetaMetro coloured graph tensors*
 
-ParaGVAE trains graph encoders on a MetaMetro coloured graph tensor (`Cgt`) and scores the bins. Each check in the six-hypothesis grid changes one factor: feature source, loss, colour channels, graph type, local graph statistics, or the clusterer. The command-line entry prints the version or writes baseline JSON. Hypothesis runs are separate scripts.
+ParaGVAE trains graph encoders on a MetaMetro coloured graph tensor (`Cgt`) and scores the bins. Each check in the six-hypothesis grid changes one factor: feature source, loss, colour channels, graph type, local graph statistics, or the clusterer. The command-line entry `paragvae INPUT` trains one arm on a built MetaMetro bench or a CGT directory, clusters the embedding, and writes the result as JSON (0.9.0). Hypothesis runs are separate scripts.
 
-**Status:** in development. The version is the `VERSION` file in the code repository (currently 0.7.0).
+**Status:** in development. The version is the `VERSION` file in the code repository (currently 0.9.1).
 
 ```bash
 conda env create -f environment.yml
@@ -48,7 +48,7 @@ Source tree: [github.com/dsmutin/ParaGVAE](https://github.com/dsmutin/ParaGVAE).
 ## Typical path
 
 1. [How to install](How-to-install) → `conda env create -f environment.yml`, then install MetaMetro 0.16 or newer into that env
-2. `python examples/toy/run.py` → baseline JSON (`status` is `baseline`)
+2. `python examples/toy/run.py` → JSON of a real run on the in-process bench `bubble_strain_3_n50` (`status` is `ok`), or `paragvae BENCH_DIR --arm gcn --seed 0 -o result.json` on your own bench
 3. Point `configs/datasets.yaml` at the VAEGbin bundles: [Data](Data). MetaMetro is the installed package, not a path in that file
 4. One hypothesis: `python research/run_hypothesis.py feature_source`
 5. Read the score before the table: [How we score](How-we-score), then [Findings](Findings)
@@ -56,7 +56,10 @@ Source tree: [github.com/dsmutin/ParaGVAE](https://github.com/dsmutin/ParaGVAE).
 ## Starting call graph
 
 ```
-paragvae CLI → run_pipeline() → JSON {status, ok, input_path}
+paragvae CLI (INPUT | -i/--input, --arm, --clustering, --n-clusters, --seed, -o/--output)
+        → run_pipeline(input_path) → built MetaMetro bench or CGT directory
+        → one arm (gcn, sage, gat, transformer) → kmeans, hdbscan, or vamb
+        → JSON {status: ok, ok, input_path, ..., clusters, metrics}
 
 research/run_hypothesis.py
         → MetaMetro Cgt
