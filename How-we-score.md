@@ -7,7 +7,7 @@ Contig F1 and ARI come from `paragvae.score`. AMBER `f1_score_seq` is a separate
 | Contig F1 | Each predicted cluster is matched to the ground-truth genome with the largest overlap, largest clusters first, and each genome is used once. Precision and recall of that overlap, then the harmonic mean. |
 | ARI | Adjusted Rand index from scikit-learn. It does not depend on label ids. Nodes with a negative label are left out of ARI. |
 
-**Unlabelled nodes (`label < 0`, e.g. `-1`):** `ARI` drops negative-label nodes before scoring. `Contig F1` excludes them from the recall denominator (they do not inflate any true genome's size) and leaves any cluster whose majority true label is negative unmatched, while keeping every predicted node in the precision denominator `len(pred_labels)` so unlabelled nodes still lower precision and F1.
+**Unlabelled nodes (`label < 0`, e.g. `-1`):** `ARI` drops negative-label nodes before scoring. `Contig F1` excludes them from the recall denominator (they do not inflate any true genome's size) and leaves any cluster whose majority true label is negative unmatched (a tie between `-1` and a genome label resolves to `-1` via `np.unique`/`np.argmax`, so tied clusters are also unmatched), while keeping every predicted node in the precision denominator `len(pred_labels)` so unlabelled nodes still lower precision and F1.
 
 `k` for k-means and average linkage is the number of ground-truth genomes with a non-negative label, and it is at least 2. Every arm of a hypothesis uses that same `k`.
 
