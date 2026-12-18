@@ -7,7 +7,11 @@ src/paragvae/
   models/     encoders, heads, SSL, leakage, line-graph flip, binning candidates
   ds/         loaders and the error-analysis tables
   cli, baseline, graphs, train, study, suite
+scripts/
+  ci_install_metametro.sh   pinned MetaMetro tag (`PIN`) and install helper (local & CI)
 ```
+
+`scripts/ci_install_metametro.sh` holds the single source of truth `PIN` for the required MetaMetro tag and installs it in editable mode into the active conda environment after `conda env create -f environment.yml` (used both locally and in GitHub Actions).
 
 The files `paragvae.arch`, `paragvae.ssl`, `paragvae.heads`, `paragvae.leakage`, and `paragvae.flip` re-export the modules under `models/` so older imports keep working.
 
