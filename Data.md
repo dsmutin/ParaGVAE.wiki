@@ -1,6 +1,6 @@
 # Data
 
-ParaGVAE does not invent a second graph schema. MetaMetro 0.20.1 (the CI pin in `scripts/ci_install_metametro.sh`) is installed in the environment. For MetaMetro benches, gold labels come from `load_bench_gold_cgt(bench_dir)`, never from a `taxon` colour layer, and the colouring arm reads only the `composition` layer. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `vaegbin_data` in `configs/datasets.yaml`, not from a hard-coded MetaMetro path. Gold tables for the AMBER stage come from the `gold:` map in that file or from `VAEGBIN_GOLD_<NAME>`. The `amber` flag (default `auto`) skips AMBER when those paths are empty; see [How we score](How-we-score).
+ParaGVAE does not invent a second graph schema. MetaMetro 0.30.8 (the CI pin in `scripts/ci_install_metametro.sh`) is installed in the environment. For MetaMetro benches, gold labels come from `load_bench_gold_cgt(bench_dir)`, never from a `taxon` colour layer, and the colouring arm reads only the `composition` layer. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `vaegbin_data` in `configs/datasets.yaml`, not from a hard-coded MetaMetro path. Gold tables for the AMBER stage come from the `gold:` map in that file or from `VAEGBIN_GOLD_<NAME>`. The `amber` flag (default `auto`) skips AMBER when those paths are empty; see [How we score](How-we-score).
 
 | Field | Role |
 |-------|------|
