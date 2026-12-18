@@ -1,15 +1,23 @@
 # How to install
 
-Conda is the only supported install for the scientific stack. MetaMetro is a required Python package in the same environment. This repository does not store a path to a MetaMetro checkout.
+Conda is the only supported install for the scientific stack. MetaMetro is a required Python package in the same environment and is not on conda. This repository does not store a path to a MetaMetro checkout.
 
 ```bash
 conda env create -f environment.yml
 conda activate paragvae
+bash scripts/ci_install_metametro.sh
 ```
 
-The env name is `paragvae`. `environment.yml` sets `PYTHONPATH=src` and pins Python 3.12. Channels are conda-forge.
+The env name is `paragvae`. `environment.yml` sets `PYTHONPATH=src` and pins Python 3.12. Channels are `conda-forge` and `bioconda`.
 
-Install MetaMetro **0.16.0 or newer** into that environment (an editable install of the MetaMetro repository is the usual way). `paragvae.metametro_path.ensure_metametro` stops if the import is missing or older than 0.16.0. Worked examples under `data/work` are read from the checkout that provided the installed package. A wheel that does not ship that tree fails instead of guessing a machine path.
+`scripts/ci_install_metametro.sh` installs the pinned MetaMetro tag (`PIN`, currently **0.30.8** or newer) and installs `paragvae` itself in editable mode (`pip install -e . --no-deps --no-build-isolation`), which puts the `paragvae` console script on `PATH`. If you already have a local MetaMetro checkout at or above `PIN`, install both with:
+
+```bash
+pip install -e /path/to/MetaMetro --no-deps
+pip install -e . --no-deps
+```
+
+`paragvae.metametro_path.ensure_metametro` stops if MetaMetro is missing or older than `PIN`. Worked examples under `data/work` are read from the checkout that provided the installed package. A wheel that does not ship that tree fails instead of guessing a machine path.
 
 Check the install:
 
@@ -19,7 +27,7 @@ python examples/toy/run.py
 pytest -m mandatory
 ```
 
-`paragvae --version` prints the `VERSION` file. The toy script builds a small in-process bench and runs the CLI on it; the JSON has `status` `ok`.
+`paragvae --version` (or `python -m paragvae.cli --version` before editable install) prints the `VERSION` file. The toy script builds a small in-process bench and runs the CLI on it; the JSON has `status` `ok`.
 
 One run on your own input:
 
@@ -40,6 +48,6 @@ Other encoders in `src/paragvae/models/` are NumPy and do not need that binary.
 | Workflow | When | What |
 |----------|------|------|
 | `required-tests.yml` | push and pull request | `pytest -m mandatory` |
-| `full-tests.yml` | release or manual | mandatory, optional, and `examples/toy/run.py` |
+| `full-tests.yml` | release or manual | mandatory, optional, DS examples, and `examples/toy/run.py` |
 
-Both workflows create the conda env from `environment.yml`. They still need MetaMetro 0.16 or newer on the import path.
+Both workflows create the conda env from `environment.yml` and run `bash scripts/ci_install_metametro.sh`.
