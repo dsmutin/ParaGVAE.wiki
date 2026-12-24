@@ -17,7 +17,7 @@ Change a row only together with the test that locks it.
 | English docs on public APIs | module and function docstrings |
 | No `git push` unless the human asks | rule `no-push` |
 | Training input is a MetaMetro `Cgt` | `load_cgt`, `cdbg_to_cgt`, `cgt_from_csr`. See [Data](Data) |
-| New colourings are added in MetaMetro, not here | colouring arm reads columns MetaMetro already wrote |
+| New colourings are added in MetaMetro, not here | `Arm.colourings`, `paragvae.colourings_used`, `--colourings` / `colourings.yaml` read any MetaMetro-registered colouring dynamically without code edits (`colouring_set` in `results.csv`; no silent k-means fallback on a bench) |
 | New benchmarks are added in MetaMetro, not here | `metametro benchbuild` |
 | GCN training reads the CGT tensor | `cpp/gcn_train` via `paragvae.native`. No dense `N×N` adjacency |
 | Other encoders | `src/paragvae/models/`. See [Package layout](Package-layout) |
