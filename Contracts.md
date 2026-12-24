@@ -10,7 +10,7 @@ Change a row only together with the test that locks it.
 | CLI `--version` and JSON run | `paragvae.cli.main`. `paragvae INPUT` trains one arm on a built MetaMetro bench or a CGT directory and writes JSON with `status` `ok` (0.9.0, #245). No input exits 2; a bad input or `-o` path exits 1 with `paragvae: error: ...` (0.9.1) |
 | Pipeline result keys `status`, `ok`, `input_path`, plus `input_kind`, `arm`, `clustering`, `seed`, `n_nodes`, `n_clusters`, `cluster_sizes`, `node_ids`, `clusters`, `metrics` | `paragvae.baseline.run_pipeline(input_path, arm=..., clustering=..., n_clusters=..., seed=...)`. `input_path` is required (`ValueError` if `None`). `metrics` is `null` without bench gold, else `f1`/`ari` from `paragvae.score.evaluate` |
 | Conda-only scientific stack (`environment.yml`) | env file + `PYTHONPATH=src` |
-| MetaMetro 0.16.0 or newer | `paragvae.metametro_path.ensure_metametro`. No checkout path in this repo |
+| MetaMetro 0.37.0 or newer (`PIN` in `scripts/ci_install_metametro.sh`) | `paragvae.metametro_path.ensure_metametro`. No checkout path in this repo |
 | Mandatory pytest on every commit | `pytest -m mandatory` |
 | Optional pytest on release / manual | `pytest -m optional` |
 | Toy example runs the tool | `examples/toy/run.py` builds the in-process bench `bubble_strain_3_n50` in a temp directory and runs the CLI on it; expects `status` `ok` |
@@ -32,7 +32,7 @@ Genome labels are used for the score and for choosing `k`. They are not features
 
 Arms select MetaMetro colourings dynamically via `Arm.colourings`, CLI `--colourings` (repeatable, e.g. `--colourings composition_kmeans --colourings composition_kmeans+decaying`), or `config["colourings"]` (list of colouring-set specs or `{arm_name: [colouring_name, ...]}` mapping). Any colouring registered in MetaMetro (including runtime test registrations) is resolved via `metametro.bench.colourings` and loaded with `load_bench_cgt(bench_dir, namespaces=...)`.
 
-- **Failure policy:** Unknown colouring names, missing bench layers, empty layers (zero painted nodes), and local k-means requests (`composition_kmeans_local` / `kmeans_raw`) on a MetaMetro bench raise `ValueError`. Non-bench graphs (`metametro_bubble`, VAEGbin bundles) support only `uncoloured` or explicit local k-means (`kmeans_raw` / `composition_kmeans_local`).
+- **Failure policy:** Unknown colouring names, missing bench layers, empty layers (zero painted nodes), and local k-means requests (`composition_kmeans_local` / `kmeans_raw`) on a MetaMetro bench raise `ValueError`. (`as_built` loads all colour layers already on the graph as one combined matrix and checks that the combined matrix has painted nodes rather than rejecting an individual unused layer separately.) Non-bench graphs (`metametro_bubble`, VAEGbin bundles) support only `uncoloured` or explicit local k-means (`kmeans_raw` / `composition_kmeans_local`).
 - **Output files:** `results.csv` includes `colouring_set` (and `coloring_source`) on every row. `colourings.yaml` is written next to `results.csv` (recorded as `colourings_file: colourings.yaml` in `provenance.txt`) with keys `hypothesis`, `colourings_used`, `arms`, `datasets` (per-dataset `origin` and per-arm metadata), and `dataset_origins`.
 - **`colourings_used` schema (matches `metaMalevich`):**
   - `name`: registered MetaMetro colouring name (or explicit local k-means variant).

@@ -10,7 +10,7 @@ bash scripts/ci_install_metametro.sh
 
 The env name is `paragvae`. `environment.yml` sets `PYTHONPATH=src` and pins Python 3.12. Channels are `conda-forge` and `bioconda`.
 
-`scripts/ci_install_metametro.sh` installs the pinned MetaMetro tag (`PIN`, currently **0.30.8** or newer) and installs `paragvae` itself in editable mode (`pip install -e . --no-deps --no-build-isolation`), which puts the `paragvae` console script on `PATH`. If you already have a local MetaMetro checkout at or above `PIN`, install both with:
+`scripts/ci_install_metametro.sh` installs the pinned MetaMetro tag (`PIN`, currently **0.37.0** or newer) and installs `paragvae` itself in editable mode (`pip install -e . --no-deps --no-build-isolation`), which puts the `paragvae` console script on `PATH`. If you already have a local MetaMetro checkout at or above `PIN`, install both with:
 
 ```bash
 pip install -e /path/to/MetaMetro --no-deps
