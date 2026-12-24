@@ -4,7 +4,7 @@
 
 ParaGVAE trains graph encoders on a MetaMetro coloured graph tensor (`Cgt`) and scores the bins. Each check in the six-hypothesis grid changes one factor: feature source, loss, colour channels, graph type, local graph statistics, or the clusterer. The command-line entry `paragvae INPUT` trains one arm on a built MetaMetro bench or a CGT directory, clusters the embedding, and writes the result as JSON (0.9.0). Hypothesis runs are separate scripts.
 
-**Status:** in development. The version is the `VERSION` file in the code repository (currently 0.9.1).
+**Status:** in development. The version is the `VERSION` file in the code repository (currently 0.9.19).
 
 ```bash
 conda env create -f environment.yml
