@@ -27,3 +27,19 @@ Change a row only together with the test that locks it.
 | Simulated evaluation id | `tax_id` on the `sim` row, fixed before reads are generated. Not Kraken, CheckM, or a mock |
 
 Genome labels are used for the score and for choosing `k`. They are not features, edge weights, or colours, and they do not enter the default loss.
+
+## Dynamic colouring sets and `colourings.yaml` (`#203`)
+
+Arms select MetaMetro colourings dynamically via `Arm.colourings`, CLI `--colourings` (repeatable, e.g. `--colourings composition_kmeans --colourings composition_kmeans+decaying`), or `config["colourings"]` (list of colouring-set specs or `{arm_name: [colouring_name, ...]}` mapping). Any colouring registered in MetaMetro (including runtime test registrations) is resolved via `metametro.bench.colourings` and loaded with `load_bench_cgt(bench_dir, namespaces=...)`.
+
+- **Failure policy:** Unknown colouring names, missing bench layers, empty layers (zero painted nodes), and local k-means requests (`composition_kmeans_local` / `kmeans_raw`) on a MetaMetro bench raise `ValueError`. Non-bench graphs (`metametro_bubble`, VAEGbin bundles) support only `uncoloured` or explicit local k-means (`kmeans_raw` / `composition_kmeans_local`).
+- **Output files:** `results.csv` includes `colouring_set` (and `coloring_source`) on every row. `colourings.yaml` is written next to `results.csv` (recorded as `colourings_file: colourings.yaml` in `provenance.txt`) with keys `hypothesis`, `colourings_used`, `arms`, `datasets` (per-dataset `origin` and per-arm metadata), and `dataset_origins`.
+- **`colourings_used` schema (matches `metaMalevich`):**
+  - `name`: registered MetaMetro colouring name (or explicit local k-means variant).
+  - `namespace`: colour-dictionary namespace (`null` for `as_built`).
+  - `variant`: colouring variant name.
+  - `method`: human-readable method description.
+  - `parameters`: parameters read from bench `manifest.yaml` or defaults.
+  - `source`: `{"tool": "metametro", "version", "commit"}` for benches, or `{"tool": "paragvae", "module": "paragvae.graphs.composition_colors"}` for local k-means on non-bench graphs.
+  - `status`: `"applied"` (or `"skipped"` for unapplied requested entries via `describe_colourings`; missing bench layers raise `ValueError` during runs).
+  - `n_colour_ids`: number of distinct `color_id` entries in that namespace.

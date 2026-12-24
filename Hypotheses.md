@@ -6,7 +6,7 @@ Each folder changes one factor. Seeds are 0 and 1. Charts and tables are under `
 |--------|----------|------|
 | `feature_source` | Frozen 32-d VAE latent versus raw k-mer and depth. This is not end-to-end VAE+GCN training | `vae_latent`, `raw_features` |
 | `loss` | Unsupervised objective | `standard` (edge BCE), `diff_c` (marker weight 1), `proxy` (marker weight 2), `contrastive` (InfoNCE, 8 negatives) |
-| `coloring` | Concatenate CGT colour channels MetaMetro already wrote | `uncoloured`, `cgt_colors` |
+| `coloring` | Concatenate CGT colour channels MetaMetro already wrote (`--colourings` / `config.colourings`, `colourings.yaml`) | default `uncoloured`, `cgt_colors`; arbitrary MetaMetro sets supported |
 | `graph_type` | Assembly edges versus 5-NN. `knn_kmer` is skipped when it would copy `knn_vae` | `assembly`, `knn_vae`, `knn_kmer` |
 | `multiscale` | Degree and local clustering coefficient. Self-loops are not neighbours | `latent_only`, `degree_clustering` |
 | `clustering` | Same embedding, two clusterers | `kmeans`, `agglomerative` (average linkage) |

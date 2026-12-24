@@ -1,6 +1,6 @@
 # Data
 
-ParaGVAE does not invent a second graph schema. MetaMetro 0.30.8 (the CI pin in `scripts/ci_install_metametro.sh`) is installed in the environment. For MetaMetro benches, gold labels come from `load_bench_gold_cgt(bench_dir)`, never from a `taxon` colour layer, and the colouring arm reads only the `composition` layer. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `vaegbin_data` in `configs/datasets.yaml`, not from a hard-coded MetaMetro path. Gold tables for the AMBER stage come from the `gold:` map in that file or from `VAEGBIN_GOLD_<NAME>`. The `amber` flag (default `auto`) skips AMBER when those paths are empty; see [How we score](How-we-score).
+ParaGVAE does not invent a second graph schema. MetaMetro 0.30.8 (the CI pin in `scripts/ci_install_metametro.sh`) is installed in the environment. For MetaMetro benches, gold labels come from `load_bench_gold_cgt(bench_dir)`, never from a `taxon` colour layer, and colouring arms load whichever MetaMetro colourings `Arm.colourings` / `--colourings` selects (default `composition_kmeans`) via `load_bench_cgt(namespaces=...)`. Assemblies are not stored in git. Bundle folders come from `VAEGBIN_DATA` or `vaegbin_data` in `configs/datasets.yaml`, not from a hard-coded MetaMetro path. Gold tables for the AMBER stage come from the `gold:` map in that file or from `VAEGBIN_GOLD_<NAME>`. The `amber` flag (default `auto`) skips AMBER when those paths are empty; see [How we score](How-we-score).
 
 | Field | Role |
 |-------|------|
@@ -28,7 +28,7 @@ Cached copies, including the CGT directory, are under `intermediates/<dataset>/`
 
 ## Colours
 
-Do not add a colouring method in this repository. The colouring arm reads columns MetaMetro already wrote (`composition`, `kraken2`, `sample`, and the rest). `composition_colors` is MetaMetro's k-means helper and runs only when those columns are empty. A missing colouring stops the run.
+Do not add a colouring method in this repository. Colouring arms dynamically load whichever MetaMetro colourings are requested via `Arm.colourings` / `--colourings` / `config.colourings` and record them in `colourings.yaml` (see [Contracts](Contracts)). `composition_colors` is MetaMetro's k-means helper used only as an explicit local variant (`kmeans_raw` / `composition_kmeans_local`) on non-bench graphs. On a MetaMetro bench, an unknown, missing, or empty colouring layer stops the run with `ValueError`.
 
 On a simulated metagenome the scored id is the `tax_id` of the `sim` row, fixed before read generation. That id is not a colour and not a feature.
 
