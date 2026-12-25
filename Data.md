@@ -10,7 +10,7 @@ ParaGVAE does not invent a second graph schema. MetaMetro 0.37.0 (the CI pin in 
 | `node_color_weights`, `edge_color_weights` | Optional `float32` scores on those same colour columns. They are not features |
 | `node_labels`, `edge_labels` | Evaluation ids. Not features, colours, or the default loss |
 
-Schema version on the tensor is `1.0`. `paragvae.graphs.cgt_from_csr` calls MetaMetro's external-CSR builder and then `validate_cgt`. A weight vector whose length is not the CSR nnz is an error.
+Schema version on the tensor is `1.0`. `paragvae.graphs.cgt_from_csr` checks shapes and delegates to MetaMetro's `metametro.cgt_from_csr` external-CSR builder; `validate_cgt` is called when `paragvae.metametro_path.training_arrays` reads the tensor for training. A weight vector whose length is not the CSR nnz is an error.
 
 ## Graphs in the six-hypothesis grid
 

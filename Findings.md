@@ -2,7 +2,9 @@
 
 Means over seeds 0 and 1 for the six one-factor hypotheses. The score is [contig F1 and ARI](How-we-score). Charts: `benchmark/<hypothesis>/f1.html`.
 
-Encoders added after this grid (GraphSAGE, GAT, MixHop, GPS, JKNet, HAN, DiffPool, the graph U-Net, the transformer, the joint VAE) are not in these means. See [Package layout](Package-layout).
+**Historical snapshot note:** These numbers match the committed `benchmark/<hypothesis>/summary.csv` files recorded at commit `5a45e64` (before AMBER `f1_score_seq` and dynamic MetaMetro colouring layers; non-bubble colours in that run came from the earlier scikit-learn k-means on k-mer + depth). Recomputing with the VAEGbin bundle (`#1201`) will add `amber_*` and `coloring_source` / `colouring_set` columns.
+
+Encoders and clusterers added after this grid (`sage`, `gat`, `gcn_layers3`, `transformer`, `joint`, `edge_flip`, `vamb`, `hdbscan`) are not in these six-hypothesis means; their completion-benchmark results (`research/run_registry.py`) are in `benchmark/registry/` and `methods.md` (with the `phage_x10` raw-feature baseline in `docs/findings.md`). SOTA encoders (`mixhop`, `jknet`, `gps`, `unet`, `han`, `diffpool`) are implemented and tested in `src/paragvae/models/sota.py` (see [Package layout](Package-layout)).
 
 ## Feature source
 
@@ -25,7 +27,7 @@ Strong100 stays at 0.313 vs 0.312. ONT 100M falls from 0.320 to 0.202. ONT 1B ri
 
 ## Graph type
 
-Strong100 assembly contig F1 is 0.312, k-mer kNN 0.298, latent kNN 0.290.
+On `metametro_bubble`, `assembly` contig F1 is 0.750 vs `knn_vae` 0.500. Strong100 assembly contig F1 is 0.312, k-mer kNN 0.298, latent kNN 0.290.
 
 ONT 100M kNN is 0.333 vs assembly 0.320. That assembly is almost empty: 23 undirected edges besides self-loops, 353 of 383 nodes isolated. ONT 1B kNN is 0.381 vs assembly 0.354. Illumina kNN is 0.228 vs assembly 0.165, with a lower ARI (0.037 vs 0.061).
 

@@ -12,19 +12,19 @@ Change a row only together with the test that locks it.
 | Conda-only scientific stack (`environment.yml`) | env file + `PYTHONPATH=src` |
 | MetaMetro 0.37.0 or newer (`PIN` in `scripts/ci_install_metametro.sh`) | `paragvae.metametro_path.ensure_metametro`. No checkout path in this repo |
 | Mandatory pytest on every commit | `pytest -m mandatory` |
-| Optional pytest on release / manual | `pytest -m optional` |
+| Optional pytest on release / manual | `pytest -m optional` (`tests/test_optional.py`: end-to-end `examples/toy/run.py` and SOTA encoder fits on `bubble_strain_3_n50`) |
 | Toy example runs the tool | `examples/toy/run.py` builds the in-process bench `bubble_strain_3_n50` in a temp directory and runs the CLI on it; expects `status` `ok` |
 | English docs on public APIs | module and function docstrings |
 | No `git push` unless the human asks | rule `no-push` |
 | Training input is a MetaMetro `Cgt` | `load_cgt`, `cdbg_to_cgt`, `cgt_from_csr`. See [Data](Data) |
 | New colourings are added in MetaMetro, not here | `Arm.colourings`, `paragvae.colourings_used`, `--colourings` / `colourings.yaml` read any MetaMetro-registered colouring dynamically without code edits (`colouring_set` in `results.csv`; no silent k-means fallback on a bench) |
 | New benchmarks are added in MetaMetro, not here | `metametro benchbuild` |
-| GCN training reads the CGT tensor | `cpp/gcn_train` via `paragvae.native`. No dense `N×N` adjacency |
+| GCN training reads the CGT tensor | `cpp/gcn_train` via `paragvae.native`. No dense `N×N` adjacency in the hypothesis grid (note: `transformer` in `models/arch.py` and `gps` in `models/sota.py` compute dense `N×N` global attention) |
 | Other encoders | `src/paragvae/models/`. See [Package layout](Package-layout) |
 | Hypothesis checks are one-factor and early-stopped | `research/<hypothesis>/` via `paragvae.suite` |
 | Binning score is contig F1 and ARI | `paragvae.score` |
 | AMBER `f1_score_seq` is a separate output stage | `paragvae.amber.score_bins` |
-| Simulated evaluation id | `tax_id` on the `sim` row, fixed before reads are generated. Not Kraken, CheckM, or a mock |
+| Simulated evaluation id | `tax_id` on the `sim` row, fixed before reads are generated; enforced by `paragvae.provenance_checks` (`simulation_tax_ids`, `assert_labels_are_simulation_taxids`, `assert_training_inputs_hide_labels`). Not Kraken, CheckM, or a mock |
 
 Genome labels are used for the score and for choosing `k`. They are not features, edge weights, or colours, and they do not enter the default loss.
 

@@ -48,6 +48,6 @@ Other encoders in `src/paragvae/models/` are NumPy and do not need that binary.
 | Workflow | When | What |
 |----------|------|------|
 | `required-tests.yml` | push and pull request | `pytest -m mandatory` |
-| `full-tests.yml` | release or manual | mandatory, optional, DS examples, and `examples/toy/run.py` |
+| `full-tests.yml` | release or manual | `scripts/ci_install_metametro.sh`, `pytest` (mandatory + optional), `examples/toy/run.py`, DS import/`_index` check (and full DS run when `VAEGBIN_DATA` is set), plus extra `examples/*/run.py`, `examples/*/pipeline.sh`, and `vignettes/*` |
 
 Both workflows create the conda env from `environment.yml` and run `bash scripts/ci_install_metametro.sh`.
